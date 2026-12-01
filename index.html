@@ -63,37 +63,47 @@
   .lead{font-size:1.12rem;color:var(--muted);max-width:700px}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:44px}
-  .stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
   .stat:hover{border-color:var(--fire2);transform:translateY(-4px)}
   .stat::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(ellipse,rgba(255,100,0,.22),transparent 70%)}
   .stat b{display:block;font-family:Anton;font-size:2.8rem;line-height:1}
   .stat span{display:block;margin-top:8px;color:var(--muted);font-weight:600}
 
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
-  .perk{background:var(--card);border-radius:20px;padding:26px;border-top:4px solid var(--fire2)}
-  .perk .ic{font-size:2rem;margin-bottom:10px}
-  .perk h3{font-size:1.5rem;margin-bottom:6px}
-  .perk p{color:var(--muted)}
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;margin-top:44px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .perk{background:var(--bg);padding:32px 30px}
+  .perk svg{width:26px;height:26px;stroke:var(--fire2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+  .perk h3,.step h3,.collab h3{font-family:Inter,sans-serif;font-weight:800;text-transform:none;letter-spacing:0;font-size:1.12rem;line-height:1.3;margin-bottom:8px}
+  .perk p,.step p{color:var(--muted);font-size:.97rem}
 
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:40px;counter-reset:s}
-  .step{padding:28px;border-radius:20px;background:linear-gradient(160deg,#241008,#120a06);border:2px solid var(--line);position:relative}
-  .step::before{counter-increment:s;content:counter(s);font-family:Anton;font-size:4rem;line-height:1;position:absolute;right:18px;top:10px;color:rgba(255,138,0,.18)}
-  .step h3{font-size:1.5rem;margin-bottom:8px}
-  .step p{color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px;counter-reset:s}
+  .step{padding:28px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:"Step " counter(s);display:block;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--fire2);margin-bottom:14px}
+  .step a{color:var(--fire1)}
 
-  .founder{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:40px}
-  .founder .logo{width:170px;height:170px;border:4px solid var(--fire2)}
-  .founder h3{font-size:2.2rem}
-  .role{color:var(--fire1);font-weight:800;margin:4px 0 14px}
-  .founder ul{list-style:none;display:grid;gap:8px;color:var(--muted);margin-bottom:18px}
-  .founder li::before{content:"🔥 "}
+  .founder{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px}
+  .founder .logo{width:150px;height:150px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fire2)}
+  .founder h3{font-size:2rem}
+  .role{color:var(--fire1);font-weight:600;margin:6px 0 18px;font-size:.98rem}
+  .founder ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;color:var(--muted);margin-bottom:22px}
+  .founder li{padding-left:16px;position:relative}
+  .founder li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--fire2)}
   .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{font-size:.85rem;font-weight:800;padding:8px 14px;border-radius:999px;border:2px solid var(--line);text-decoration:none}
+  .chip{font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none}
   .chip:hover{border-color:var(--fire2);color:var(--fire1)}
 
-  .join{text-align:center;border-radius:32px;padding:72px 26px;background:radial-gradient(ellipse at 50% 120%,var(--fire3),var(--ember) 45%,#1a0904 80%);border:2px solid var(--fire3)}
-  .join h2{font-size:clamp(2.6rem,6vw,4.4rem)}
-  .join p{font-size:1.15rem;max-width:560px;margin:0 auto 30px;color:#ffe2cf}
+  .collab{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .collab-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  .collab-list div{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+  .collab-list p{color:var(--muted);font-size:.92rem}
+  .dm{background:linear-gradient(160deg,#2a1208,#140a06 70%);border:1px solid #4a2414;border-radius:20px;padding:36px;text-align:center}
+  .dm .handle{font-family:Anton,sans-serif;font-size:2.2rem;text-transform:none;letter-spacing:.5px}
+  .dm p{color:var(--muted);margin:10px 0 24px}
+  .dm .btn{width:100%;justify-content:center}
+  .dm small{display:block;margin-top:14px;color:var(--muted)}
+
+  .join{text-align:center;border-radius:24px;padding:64px 26px;background:radial-gradient(ellipse at 50% 130%,var(--fire3),var(--ember) 40%,#1a0904 78%);border:1px solid var(--fire3)}
+  .join h2{font-size:clamp(2.4rem,5.5vw,3.8rem)}
+  .join p{font-size:1.1rem;max-width:560px;margin:0 auto 28px;color:#ffe2cf}
   .join .btns{justify-content:center}
 
   footer{padding:46px 0;color:var(--muted);font-size:.9rem}
@@ -109,7 +119,8 @@
     .hero{padding:56px 0 80px}
     .hero p{margin-left:auto;margin-right:auto}.btns{justify-content:center}
     .founder{grid-template-columns:1fr;text-align:center;padding:30px}
-    .founder .logo{margin:0 auto}.chips{justify-content:center}
+    .founder .logo{margin:0 auto}.chips{justify-content:center}.founder ul{text-align:left}
+    .collab{grid-template-columns:1fr}.collab-list,.founder ul{grid-template-columns:1fr}
     .menu-btn{display:block}
     .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 22px;border-bottom:2px solid var(--fire3)}
     .links.open{display:flex}
@@ -128,6 +139,7 @@
       <li><a href="#why">Why us</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#founder">Founder</a></li>
+      <li><a href="#collab">Collaborate</a></li>
       <li><a class="cta" href="https://www.whatnot.com/invite/blazingpulls" target="_blank" rel="noopener">Get $15 off</a></li>
     </ul>
   </div>
@@ -176,14 +188,14 @@
 <section id="why" style="padding-top:0">
   <div class="wrap reveal">
     <div class="kicker">Why collectors stay</div>
-    <h2>Every show is a show.</h2>
+    <h2>What sets us apart</h2>
     <div class="why">
-      <div class="perk"><div class="ic">🎁</div><h3>100+ free giveaways</h3><p>Free cards and prizes thrown into every stream — just show up and hang out.</p></div>
-      <div class="perk"><div class="ic">💥</div><h3>Huge hits</h3><p>Big rookies, graded slabs and chase cards like Uptowns, pulled live on camera.</p></div>
-      <div class="perk"><div class="ic">🏈</div><h3>Pro athletes</h3><p>We partner with professional athletes for live breaks and one-of-a-kind collectible experiences.</p></div>
-      <div class="perk"><div class="ic">🛡️</div><h3>Packed safe</h3><p>Every card is protected and packed with care before it leaves.</p></div>
-      <div class="perk"><div class="ic">🚚</div><h3>Fast shipping</h3><p>About a 1-day average ship time, so your pulls get to you quick.</p></div>
-      <div class="perk"><div class="ic">🤝</div><h3>Amazing community</h3><p>Over 100,000 collectors who chat, root for each other's breaks and come back every week.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><h3>100+ free giveaways</h3><p>Free cards and prizes in every stream. Show up, hang out and you could win.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Huge hits</h3><p>Big rookies, graded slabs and chase cards like Uptowns, pulled live on camera.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><h3>Pro athlete partnerships</h3><p>Live breaks and one-of-a-kind collectible experiences with professional athletes.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h3>Packed safe</h3><p>Every card is protected and packed with care before it ships.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h3>Fast shipping</h3><p>About a one-day average ship time, so your pulls arrive quickly.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h3>A real community</h3><p>More than 100,000 collectors who chat, cheer on each other's breaks and return every week.</p></div>
     </div>
   </div>
 </section>
@@ -204,18 +216,18 @@
 <section id="founder" style="padding-top:0">
   <div class="wrap reveal">
     <div class="kicker">The founder</div>
-    <h2>Built by a collector.</h2>
+    <h2>Leadership</h2>
     <div class="founder">
       <div class="logo" role="img" aria-label="Blazing Pulls logo"></div>
       <div>
         <h3>Brody Mandelbaum</h3>
         <div class="role">Founder &amp; CEO · Entrepreneurship student at the University of Miami Herbert Business School</div>
         <ul>
-          <li>Built Blazing Pulls into $1M+ in live-commerce sales</li>
+          <li>Built Blazing Pulls to $1M+ in live-commerce sales</li>
           <li>Grew the Whatnot audience to 100,000+ followers</li>
           <li>Runs fulfillment for 500+ orders every week</li>
           <li>Partners with pro athletes for live breaks and collectible experiences</li>
-          <li>Co-founder of NJSack, New Jersey's student hacky sack community</li>
+          <li>Co-founder of NJSack, a New Jersey student sports community</li>
         </ul>
         <div class="chips">
           <a class="chip" href="https://www.whatnot.com/user/blazingpulls" target="_blank" rel="noopener">Whatnot ↗</a>
@@ -227,6 +239,29 @@
   </div>
 </section>
 
+<section id="collab" style="padding-top:0">
+  <div class="wrap reveal collab">
+    <div>
+      <div class="kicker">Collaborate</div>
+      <h2>Work with Blazing Pulls</h2>
+      <p class="lead">We partner with brands, athletes and creators to put products and personalities in front of a live audience of 100,000+ engaged collectors.</p>
+      <div class="collab-list">
+        <div><h3>Athletes</h3><p>Join a live break, sign cards or host a collectible experience.</p></div>
+        <div><h3>Brands &amp; sponsors</h3><p>Sponsored giveaways, product placement and promotions on stream.</p></div>
+        <div><h3>Creators</h3><p>Co-hosted streams, content swaps and cross-promotion.</p></div>
+        <div><h3>Card shops &amp; sellers</h3><p>Inventory partnerships, co-branded breaks and events.</p></div>
+      </div>
+    </div>
+    <div class="dm">
+      <div class="kicker" style="margin-bottom:6px">Message us directly</div>
+      <div class="handle">@blazingpulls</div>
+      <p>Tell us who you are and what you have in mind. We review every collaboration request.</p>
+      <a class="btn hot" href="https://ig.me/m/blazingpulls" target="_blank" rel="noopener">DM us on Instagram</a>
+      <small>Opens a direct message on Instagram</small>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap reveal">
     <div class="join">
@@ -234,7 +269,7 @@
       <p>Follow Blazing Pulls on Whatnot and catch the next show. New collectors get $15 off with our link.</p>
       <div class="btns">
         <a class="btn hot" href="https://www.whatnot.com/invite/blazingpulls" target="_blank" rel="noopener">Claim $15 off</a>
-        <a class="btn line" href="https://www.instagram.com/blazingpulls/" target="_blank" rel="noopener">DM us on Instagram</a>
+        <a class="btn line" href="https://www.instagram.com/blazingpulls/" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
     </div>
   </div>
